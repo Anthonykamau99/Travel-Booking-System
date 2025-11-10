@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+<style>
+    body {
+        font-family: 'Poppins', sans-serif;
+        background: linear-gradient(135deg, #f0f7ff, #e1efff);
+        color: #333;
+    }
+    
+    .review-detail-container {
+        width: 90%;
+        margin: 40px auto;
+        max-width: 800px;
+    }
+    
+    .review-header {
+        text-align: center;
+        padding: 40px 20px 20px 20px;
+        background: linear-gradient(90deg, #0077b6, #00b4d8);
+        color: white;
+        border-radius: 12px;
+        margin-bottom: 30px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    
+    .review-header h2 {
+        font-size: 2.5rem;
+        margin: 0;
+        font-weight: 800;
+        letter-spacing: 1px;
+        background: linear-gradient(90deg, #caf0f8, #48cae4);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+    
+    .review-card {
+        background: #ffffff;
+        border-radius: 16px;
+        padding: 35px;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+        border-left: 4px solid #0096c7;
+    }
+    
+    .review-destination {
+        font-size: 2rem;
+        color: #0077b6;
+        margin: 0 0 25px 0;
+        font-weight: 700;
+    }
+    
+    .review-comment {
+        font-size: 1.1rem;
+        color: #333;
+        line-height: 1.8;
+        margin-bottom: 25px;
+        padding: 20px;
+        background: #f8f9fa;
+        border-radius: 8px;
+    }
+    
+    .review-meta {
+        padding: 20px;
+        background: linear-gradient(135deg, #e1efff, #f0f7ff);
+        border-radius: 8px;
+        margin-bottom: 25px;
+    }
+    
+    .review-rating {
+        font-size: 1.2rem;
+        color: #0077b6;
+        font-weight: 600;
+        margin-bottom: 10px;
+    }
+    
+    .review-meta-text {
+        color: #555;
+        font-size: 0.95rem;
+    }
+    
+    .review-meta-text strong {
+        color: #0077b6;
+    }
+    
+    .btn-secondary {
+        display: inline-block;
+        padding: 12px 24px;
+        background: linear-gradient(90deg, #6c757d, #5a6268);
+        color: white;
+        text-decoration: none;
+        border-radius: 8px;
+        font-weight: 600;
+        margin-top: 20px;
+        transition: background 0.3s ease, transform 0.2s;
+        border: none;
+    }
+    
+    .btn-secondary:hover {
+        background: linear-gradient(90deg, #5a6268, #495057);
+        transform: scale(1.05);
+    }
+</style>
+
+<div class="review-detail-container">
+    <div class="review-header">
+        <h2>Review Details</h2>
+    </div>
+    
+    <div class="review-card">
+        <h3 class="review-destination">{{ review.destination }}</h3>
+        
+        <div class="review-meta">
+            <div class="review-rating">Rating: ⭐ {{ review.rating }}/5</div>
+            <div class="review-meta-text">
+                Reviewed by <strong>{{ review.user.username }}</strong> on {{ review.created_at|date:"M d, Y" }}
+            </div>
+        </div>
+        
+        <div class="review-comment">
+            {{ review.comment }}
+        </div>
+        
+        <div style="text-align: center;">
+            <a href="{% url 'review_list' %}" class="btn-secondary">Back to all reviews</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
