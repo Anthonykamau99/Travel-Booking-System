@@ -1,0 +1,28 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Failed</title>
+    <link rel="stylesheet" href="{% static 'payments/style.css' %}">
+</head>
+<body>
+
+    <header>
+        <h1> Payment Failed</h1>
+    </header>
+
+    <div class="booking-container">
+        <h2>Oops! Something went wrong</h2>
+        <p>We could not process your payment. Please check your details or try again.</p>
+        <p>If the issue continues, contact support.</p>
+
+        <div style="text-align:center; margin-top:25px;">
+            <a href="/payments/make/" class="btn">Try Again</a>
+            <a href="/" class="btn">Back to Home</a>
+        </div>
+    </div>
+
+</body>
+</html>

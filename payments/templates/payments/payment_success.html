@@ -1,0 +1,28 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Successful</title>
+    <link rel="stylesheet" href="{% static 'payments/style.css' %}">
+</head>
+<body>
+
+    <header>
+        <h1> Payment Successful</h1>
+    </header>
+
+    <div class="success-container">
+        <h2>Thank You!</h2>
+        <p>Your payment has been processed successfully.</p>
+        <p>We’ve received your booking payment and sent a confirmation email.</p>
+
+        <div style="text-align:center; margin-top:25px;">
+            <a href="/" class="btn">Back to Home</a>
+            <a href="/bookings/" class="btn">View Bookings</a>
+        </div>
+    </div>
+
+</body>
+</html>

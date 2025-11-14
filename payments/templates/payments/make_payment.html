@@ -1,0 +1,54 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Make Payment | Travel Booking System</title>
+    <link rel="stylesheet" href="{% static 'payments/style.css' %}">
+</head>
+<body>
+
+    <header>
+        <h1> Secure Payment Portal</h1>
+    </header>
+
+    <div class="booking-container">
+        <h2>Complete Your Booking Payment</h2>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <label for="amount">Amount ($USD)</label>
+            <input type="number" id="amount" name="amount" placeholder="Enter amount" required>
+
+            <label>Choose Payment Method</label>
+            <div class="payment-methods">
+                <label>
+                    <input type="radio" name="method" value="Mpesa" required>
+                    Mpesa
+                </label>
+                <label>
+                    <input type="radio" name="method" value="Card">
+                    Credit / Debit Card
+                </label>
+                <label>
+                    <input type="radio" name="method" value="Bank">
+                    Bank Transfer
+                </label>
+                <label>
+                    <input type="radio" name="method" value="Apple Pay">
+                    Apple Pay
+                </label>
+            </div>
+
+            <button type="submit" class="btn">Pay Now</button>
+        </form>
+
+        <p style="text-align:center; margin-top:15px; color:#555;">
+            All payments are processed securely 
+        </p>
+    </div>
+
+</body>
+</html>
