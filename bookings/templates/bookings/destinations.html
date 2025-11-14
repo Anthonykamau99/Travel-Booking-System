@@ -1,0 +1,35 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>NovelNest Online Book Store</title> <!-- Change to your system name -->
+    <link rel="stylesheet" href="{% static 'bookings/style.css' %}">
+</head>
+<body>
+
+<header class="system-header">
+    <h1>Travel Booking System</h1> <!-- Your system name -->
+    <p class="subtitle">Book your next adventure with ease 🌍</p>
+</header>
+
+<div class="container">
+    <h2>Our Destinations</h2>
+    <div class="destinations-grid">
+      {% for destination in destinations %}
+      <div class="destination-card">
+        <img src="{% if destination.image %}{{ destination.image.url }}{% else %}/static/images/placeholder.jpg{% endif %}" 
+             alt="{{ destination.name }}">
+        <h3>{{ destination.name }}</h3>
+        <p>{{ destination.description }}</p>
+        <p>Price: ${{ destination.price }}</p>
+        <a href="{% url 'book_destination' destination.id %}" class="btn-primary">Book Now</a>
+      </div>
+      {% empty %}
+      <p>No destinations available.</p>
+      {% endfor %}
+    </div>
+</div>
+
+</body>
+</html>

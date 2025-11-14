@@ -15,8 +15,21 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 from django.contrib import admin
-from django.urls import path
+from django.urls import path, include
+from django.conf import settings
+from django.conf.urls.static import static
 
 urlpatterns = [
+    # Admin site
     path('admin/', admin.site.urls),
+
+    # Include your app routes (home page, booking pages, etc.)
+    path('', include('bookings.urls')),
 ]
+
+# This allows Django to serve user-uploaded images (like destination pictures)
+# during development (when DEBUG = True in settings.py)
+if settings.DEBUG:
+    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+
+
