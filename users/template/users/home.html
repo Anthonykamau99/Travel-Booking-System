@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="header">
+    <h1>Travel Booking System</h1>
+    <p>Book your dream vacation with us!</p>
+</div>
+
+<div style="padding: 20px;">
+    <h2>Available Destinations</h2>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-top: 20px;">
+        {% for destination in destinations %}
+        <div style="border: 1px solid #ddd; padding: 15px; border-radius: 8px; text-align: center;">
+            <h3>{{ destination.name }}</h3>
+            <p>{{ destination.description }}</p>
+            <a href="{% url 'booking_form' destination.id %}" class="btn">Book Now</a>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
